@@ -1,0 +1,24 @@
+{
+  "name": "webgpu-video-upscaler",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Upscale videos in the browser: mediabunny + ONNX Runtime Web (WebGPU) + Real-ESRGAN general-x4v3, audio kept.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://tohd.video",
+  "repository": { "type": "git", "url": "git+https://github.com/flreey/webgpu-video-upscaler.git" },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "mediabunny": "1.65.2",
+    "onnxruntime-web": "1.20.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "7.3.7"
+  }
+}
