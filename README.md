@@ -97,7 +97,7 @@ Fine skin texture such as freckles can be smoothed out. Flicker matches the sour
 
 ## Limits
 
-- **Needs WebGPU.** Recent Chrome or Edge on a computer. Without `shader-f16` it falls back to fp32, about 5 times slower. Phones and integrated laptop GPUs have not been measured and are expected to be much slower.
+- **Needs WebGPU.** Recent Chrome or Edge on a computer. Without `shader-f16` it falls back to fp32, which was 5 to 8 times slower in the 360p test above (1,067–1,765 ms against 206 ms per frame). Phones and integrated laptop GPUs have not been measured and are expected to be much slower.
 - **Output is capped at 1080p on the short side.** Inference always produces a 4x frame first, and larger outputs were not tested.
 - **Inputs:** whatever mediabunny and the browser's WebCodecs can decode (MP4, MOV, WebM; H.264 is the safe choice). Tested with H.264 video and AAC audio.
 - **Output:** H.264 in MP4. The audio track is carried over; only AAC has been tested.
