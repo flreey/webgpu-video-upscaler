@@ -137,4 +137,4 @@ Issues and pull requests are welcome, but this is a small reference implementati
 
 ## Credits
 
-Built by [ToHD](https://tohd.video). ToHD's free tool adds a fast mode, a before/after preview and the option to run longer or 4K jobs on cloud GPUs; this repository is only the browser AI pipeline.
+Built by [ToHD](https://tohd.video). ToHD's free tool builds on it with a fast mode, a before/after preview, an Anime setting and free 4K output on a computer, plus optional cloud GPUs for phones and batches; this repository is only the browser AI pipeline.
