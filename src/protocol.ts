@@ -12,6 +12,8 @@ export type RunRequest = {
   seconds: number | null;
   /** Absolute URL of the folder that holds general-x4v3.fp16.onnx and general-x4v3.fp32.onnx. */
   modelBase: string;
+  /** Optional URL of ort-wasm-simd-threaded.jsep.wasm (defaults to jsDelivr CDN for onnxruntime-web@1.20.1). */
+  wasmUrl?: string;
 };
 export type CancelRequest = { type: 'cancel'; id: number };
 export type ToWorker = RunRequest | CancelRequest;

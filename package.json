@@ -1,15 +1,55 @@
 {
   "name": "webgpu-video-upscaler",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Upscale videos in the browser: mediabunny + ONNX Runtime Web (WebGPU) + Real-ESRGAN general-x4v3, audio kept.",
+  "version": "0.1.1",
+  "description": "Upscale videos in the browser on WebGPU: mediabunny + ONNX Runtime Web + Real-ESRGAN general-x4v3, keeping the original audio track.",
   "license": "MIT",
+  "author": "ToHD (https://tohd.video)",
   "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./worker": {
+      "types": "./lib/engine.worker.d.ts",
+      "default": "./lib/engine.worker.js"
+    },
+    "./models/*": "./models/*"
+  },
+  "files": [
+    "lib",
+    "models",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "keywords": [
+    "video-upscaler",
+    "webgpu",
+    "real-esrgan",
+    "onnxruntime-web",
+    "webcodecs",
+    "mediabunny",
+    "browser",
+    "super-resolution",
+    "ai-video",
+    "tohd"
+  ],
   "homepage": "https://tohd.video",
-  "repository": { "type": "git", "url": "git+https://github.com/flreey/webgpu-video-upscaler.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flreey/webgpu-video-upscaler.git"
+  },
+  "bugs": {
+    "url": "https://github.com/flreey/webgpu-video-upscaler/issues"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:lib": "node tools/build-lib.mjs",
+    "prepublishOnly": "npm run typecheck && npm run build:lib",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },

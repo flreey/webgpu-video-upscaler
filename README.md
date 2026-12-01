@@ -2,7 +2,8 @@
 
 Upscale a video entirely in the browser, on the user's own GPU. Nothing is uploaded.
 
-**Live demo:** [tohd.video](https://tohd.video) runs this engine as its "AI enhance" mode.
+**Live demo:** [tohd.video](https://tohd.video) runs this engine as its "AI enhance" mode.  
+**npm package:** [webgpu-video-upscaler](https://www.npmjs.com/package/webgpu-video-upscaler) · **Product guide:** [ToHD Notion Guide](https://picayune-belly-0f7.notion.site/ToHD-Free-In-Browser-AI-Video-Upscaler-Video-Toolkit-4295bbfc3f58805091aff18e89aefbca)
 
 ```
 video file ──► mediabunny (demux + WebCodecs decode)
@@ -32,8 +33,16 @@ ffmpeg -f lavfi -i testsrc2=size=640x360:rate=30 -f lavfi -i sine=frequency=440 
 
 ## Use it in your own page
 
+Install from npm:
+
+```bash
+npm install webgpu-video-upscaler
+```
+
+Copy the two ONNX model files from `node_modules/webgpu-video-upscaler/models/` to a static folder your app serves (for example `public/models/`), then call `Upscaler`:
+
 ```ts
-import { Upscaler, checkWebGPU } from './src/index.ts';
+import { Upscaler, checkWebGPU } from 'webgpu-video-upscaler';
 
 if ((await checkWebGPU()) === 'none') throw new Error('No WebGPU');
 
@@ -43,13 +52,23 @@ const result = await upscaler.upscale(file, {
   output: '2x',          // or '1080p'
   seconds: 3,            // optional: only the first N seconds, e.g. as a speed test
   modelBase: '/models/', // folder with general-x4v3.fp16.onnx and general-x4v3.fp32.onnx (default: ./models/)
+  // wasmUrl: '/ort/ort-wasm-simd-threaded.jsep.wasm', // optional; defaults to jsDelivr CDN for onnxruntime-web@1.20.1
   signal: controller.signal,
   onProgress: (p) => console.log(p.stage, p.done, p.total, p.msPerFrame),
 });
 // result.file is an H.264 MP4 File with the original audio; also msPerFrame, frames, backend, width, height.
 ```
 
-The code is three files in `src/`: `engine.worker.ts` (the whole pipeline), `protocol.ts` (messages and output sizes) and `index.ts` (the main-thread API). `demo.ts` drives `index.html`. It is not published to npm; copy the files, they have no dependencies beyond `mediabunny` and `onnxruntime-web`. The worker imports the ORT WASM file with Vite's `?url` suffix; with another bundler, point `ort.env.wasm.wasmBinary` or `ort.env.wasm.wasmPaths` at that file instead.
+The source is three files in `src/`: `engine.worker.ts` (the whole pipeline), `protocol.ts` (messages and output sizes) and `index.ts` (the main-thread API); `demo.ts` drives `index.html`. It depends only on `mediabunny` and `onnxruntime-web`. By default the worker loads `ort-wasm-simd-threaded.jsep.wasm` from jsDelivr, or you can pass your own self-hosted `wasmUrl`.
+
+If you use Vite, exclude this package from dependency pre-bundling so Vite serves `engine.worker.js` cleanly in dev mode:
+
+```ts
+// vite.config.ts
+export default {
+  optimizeDeps: { exclude: ['webgpu-video-upscaler'] },
+};
+```
 
 ### How a frame is processed
 
@@ -106,7 +125,7 @@ Fine skin texture such as freckles can be smoothed out. Flicker matches the sour
 
 ## Model files
 
-`public/models/` holds two ONNX exports of Real-ESRGAN **realesr-general-x4v3** (SRVGGNetCompact, 32 conv layers, 4x):
+`public/models/` (published as `models/` in the npm package) holds two ONNX exports of Real-ESRGAN **realesr-general-x4v3** (SRVGGNetCompact, 32 conv layers, 4x):
 
 | File | Size | SHA-256 |
 |---|---|---|

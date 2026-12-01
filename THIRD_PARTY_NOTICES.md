@@ -4,7 +4,7 @@ This repository's own code is MIT licensed (see `LICENSE`). It uses or redistrib
 
 ## Real-ESRGAN (model weights)
 
-`public/models/general-x4v3.fp16.onnx` and `public/models/general-x4v3.fp32.onnx` are ONNX exports of `realesr-general-x4v3.pth` from https://github.com/xinntao/Real-ESRGAN (release v0.2.5.0). The network definition in `tools/export.py` re-implements Real-ESRGAN's SRVGGNetCompact architecture.
+`public/models/general-x4v3.fp16.onnx` and `public/models/general-x4v3.fp32.onnx` (published as `models/general-x4v3.fp16.onnx` and `models/general-x4v3.fp32.onnx` in the npm package) are ONNX exports of `realesr-general-x4v3.pth` from https://github.com/xinntao/Real-ESRGAN (release v0.2.5.0). The network definition in `tools/export.py` re-implements Real-ESRGAN's SRVGGNetCompact architecture.
 
 ```
 BSD 3-Clause License

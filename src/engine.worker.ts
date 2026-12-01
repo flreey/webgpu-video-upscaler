@@ -5,12 +5,12 @@
 // ONNX Runtime Web on WebGPU (fp16 when the GPU supports shader-f16, else fp32), on the whole frame,
 // then the 4x result is scaled down to the target size.
 import * as ort from 'onnxruntime-web/webgpu';
-// onnxruntime-web does not export its dist files, so the WASM runtime is imported as a hashed asset.
-import wasmUrl from '../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm?url';
 import { ALL_FORMATS, BlobSource, BufferTarget, Conversion, Input, Mp4OutputFormat, Output, QUALITY_HIGH, StreamTarget, type VideoSample } from 'mediabunny';
-import { targetSize, type Backend, type FromWorker, type RunRequest, type ToWorker } from './protocol.ts';
+import { targetSize, type Backend, type FromWorker, type RunRequest, type ToWorker } from './protocol.js';
 
 declare const self: DedicatedWorkerGlobalScope;
+
+const DEFAULT_WASM_URL = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort-wasm-simd-threaded.jsep.wasm';
 
 // The runtime is downloaded here rather than by ONNX Runtime, so its bytes count toward the progress bar
 // (ORT then takes them from env.wasm.wasmBinary).
@@ -67,7 +67,7 @@ async function modelBytes(url: string, onBytes: (n: number) => void): Promise<Ui
   return all;
 }
 
-async function session(id: number, base: string) {
+async function session(id: number, base: string, wasmUrl?: string) {
   const f16 = await gpuHasF16();
   if (f16 === null) throw new Error('WebGPU is not available in this browser. Try a recent Chrome or Edge on a computer.');
   const key: keyof typeof MODELS = f16 ? 'fp16' : 'fp32';
@@ -84,7 +84,7 @@ async function session(id: number, base: string) {
   post({ type: 'progress', id, stage: 'model', loaded: 0, bytes: total });
   const [bytes, wasm] = await Promise.all([
     modelBytes(new URL(MODELS[key].file, base).href, onBytes),
-    wasmNeeded ? download(new URL(wasmUrl, self.location.href).href, 'ONNX Runtime WASM', onBytes) : Promise.resolve(null),
+    wasmNeeded ? download(new URL(wasmUrl ?? DEFAULT_WASM_URL, self.location.href).href, 'ONNX Runtime WASM', onBytes) : Promise.resolve(null),
   ]);
   if (wasm) ort.env.wasm.wasmBinary = wasm;
   post({ type: 'progress', id, stage: 'prepare' });
@@ -184,9 +184,9 @@ async function outputTarget(id: number): Promise<{ target: StreamTarget | Buffer
 }
 
 async function run(req: RunRequest) {
-  const { id, file, output: preset, seconds, modelBase } = req;
+  const { id, file, output: preset, seconds, modelBase, wasmUrl } = req;
   current = { id, conversion: null, canceled: false };
-  const ai = await session(id, modelBase);
+  const ai = await session(id, modelBase, wasmUrl);
 
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   const track = await input.getPrimaryVideoTrack();

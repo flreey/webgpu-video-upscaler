@@ -1,9 +1,9 @@
 // Main-thread API. All the work happens in engine.worker.ts; this file only starts the worker and
 // turns its messages into a promise.
-import type { FromWorker, OutputPreset, Progress, Result, ToWorker } from './protocol.ts';
+import type { FromWorker, OutputPreset, Progress, Result, ToWorker } from './protocol.js';
 
-export { targetSize } from './protocol.ts';
-export type { Backend, OutputPreset, Progress, Result, Stage } from './protocol.ts';
+export { targetSize } from './protocol.js';
+export type { Backend, OutputPreset, Progress, Result, Stage } from './protocol.js';
 
 export type UpscaleOptions = {
   /** '2x' (default) or '1080p'. The output is never larger than 1080 on the short side. */
@@ -12,6 +12,8 @@ export type UpscaleOptions = {
   seconds?: number;
   /** Folder URL that holds general-x4v3.fp16.onnx and general-x4v3.fp32.onnx. Default: ./models/ next to the page. */
   modelBase?: string;
+  /** Optional URL of ort-wasm-simd-threaded.jsep.wasm. Defaults to jsDelivr CDN for onnxruntime-web@1.20.1. */
+  wasmUrl?: string;
   onProgress?: (p: Progress) => void;
   signal?: AbortSignal;
 };
@@ -71,7 +73,8 @@ export class Upscaler {
       if (opts.signal?.aborted) return reject(new DOMException('Canceled.', 'AbortError'));
       this.pending.set(id, { resolve, reject, onProgress: opts.onProgress });
       opts.signal?.addEventListener('abort', () => this.engine().postMessage({ type: 'cancel', id } satisfies ToWorker), { once: true });
-      const msg: ToWorker = { type: 'run', id, file, output: opts.output ?? '2x', seconds: opts.seconds ?? null, modelBase };
+      const wasmUrl = opts.wasmUrl ? new URL(opts.wasmUrl, document.baseURI).href : undefined;
+      const msg: ToWorker = { type: 'run', id, file, output: opts.output ?? '2x', seconds: opts.seconds ?? null, modelBase, wasmUrl };
       this.engine().postMessage(msg);
     });
   }

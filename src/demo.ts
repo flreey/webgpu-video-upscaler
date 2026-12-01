@@ -1,4 +1,5 @@
 // Demo page: choose a file → upscale the first 3 seconds (measures this computer's speed) → upscale the whole video.
+import wasmUrl from '../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm?url';
 import { Upscaler, checkWebGPU, targetSize, type OutputPreset, type Progress } from './index.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -108,6 +109,7 @@ async function start(seconds: number | undefined) {
     const r = await upscaler.upscale(file, {
       output: outputSel.value as OutputPreset,
       seconds,
+      wasmUrl,
       signal: controller.signal,
       onProgress: (p) => showProgress(p, totalGuess),
     });
