@@ -2,8 +2,8 @@
 
 Upscale a video entirely in the browser, on the user's own GPU. Nothing is uploaded.
 
-**Live demo:** [tohd.video](https://tohd.video) runs this engine as its "AI enhance" mode.  
-**npm package:** [webgpu-video-upscaler](https://www.npmjs.com/package/webgpu-video-upscaler) · **Product guide:** [ToHD Notion Guide](https://picayune-belly-0f7.notion.site/ToHD-Free-In-Browser-AI-Video-Upscaler-Video-Toolkit-4295bbfc3f58805091aff18e89aefbca)
+**Live demo:** [tohd.video](https://tohd.video) runs this engine as its "AI enhance" mode ([architecture & full benchmark notes](https://tohd.video/open-source-video-upscaler)).  
+**npm package:** [webgpu-video-upscaler](https://www.npmjs.com/package/webgpu-video-upscaler) · **AI 4K benchmarks:** [flreey/ai-video-upscaler-notes](https://github.com/flreey/ai-video-upscaler-notes) · **iPhone app:** [Offline 4K iPhone Upscaler](https://tohd.video/offline-4k-video-upscaler-iphone)
 
 ```
 video file ──► mediabunny (demux + WebCodecs decode)
@@ -153,6 +153,21 @@ The code in this repository is [MIT](LICENSE). Third-party components keep their
 ## Contributing
 
 Issues and pull requests are welcome, but this is a small reference implementation with no support guarantee. Device speed reports (GPU, browser, input size, the `msPerFrame` the demo prints) are especially useful, since only one machine has been measured.
+
+## Related browser tools built on this stack
+
+Beyond the minimal MIT upscaler in this repo, the [ToHD](https://tohd.video) web suite packages additional local WebGPU/WebCodecs workflows and optional NVIDIA L40S cloud pipelines:
+
+| Workflow | Local Browser (No Upload) | Cloud GPU / Batch Option | Page |
+|---|---|---|---|
+| **Open-source WebGPU architecture** | Full pipeline breakdown & M2 Max timings | Browser-only reference | [open-source-video-upscaler](https://tohd.video/open-source-video-upscaler) |
+| **4K Video Upscaling** | Free browser 1080p & 4K (WebGPU) | NVIDIA L40S 4K (~3 min/min), 8K HEVC, 200-clip queue | [upscale-video-to-4k](https://tohd.video/upscale-video-to-4k) |
+| **AI Video 4K (Veo, Wan, Kling, Seedance)** | Free local 4K preview & export | Standard 4K (`3 cr/s`) & FlashVSR+ Rebuild (`5 cr/s`) | [upscale-ai-video](https://tohd.video/upscale-ai-video) |
+| **Topaz Video AI browser alternative** | Zero install, zero subscription | One-time credit packs from $5.99 | [topaz-video-ai-alternative](https://tohd.video/topaz-video-ai-alternative) |
+| **HDR to SDR (iPhone Dolby Vision / HLG)** | Chrome GPU & Safari WebGL2 BT.1886 | 10-bit float FFmpeg `zscale + tonemap` | [hdr-to-sdr-video](https://tohd.video/hdr-to-sdr-video) |
+| **Lossless Video Frame Extractor** | Exact original pixels, +/-1f stepping | One-tap handoff to AI Image Upscaler | [video-to-png](https://tohd.video/video-to-png) |
+| **Target-Size Video Compression** | 1-pass WebCodecs + OPFS (8/10/25/50 MB) | Cloud 2-pass H.264 (+6 to +60 VMAF) | [compress-video](https://tohd.video/compress-video) |
+| **Native Offline iPhone App (iOS 17+)** | 100% on-device Apple Neural Engine | Optional Cloud AI credit packs | [offline-4k-video-upscaler-iphone](https://tohd.video/offline-4k-video-upscaler-iphone) |
 
 ## Credits
 
