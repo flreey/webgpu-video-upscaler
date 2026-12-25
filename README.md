@@ -80,6 +80,12 @@ export default {
 
 ## Measured results
 
+### Before and after (480p degraded source to 1080p, Real-ESRGAN `general-x4v3` fp16)
+
+| Original (480p degraded) | WebGPU upscaled (1080p) |
+| --- | --- |
+| ![480p degraded frame before upscaling](https://tohd.video/img/cat-lowres-before.jpg) | ![1080p frame after WebGPU Real-ESRGAN upscaling](https://tohd.video/img/cat-lowres-after.jpg) |
+
 All numbers come from tests on one machine: an Apple M2 Max (38-core GPU) in a Chromium-based browser with WebGPU, on 8 Nov 2026. No other devices have been measured yet.
 
 **Model speed** (per frame, whole-frame inference plus pixel packing, no video decode or encode; the 1080p rows include the scale from 4x down to 1080p):
@@ -163,7 +169,7 @@ Beyond the minimal MIT upscaler in this repo, the [ToHD](https://tohd.video) web
 | **Open-source WebGPU architecture** | Full pipeline breakdown & M2 Max timings | Browser-only reference | [open-source-video-upscaler](https://tohd.video/open-source-video-upscaler) |
 | **4K Video Upscaling** | Free browser 1080p & 4K (WebGPU) | NVIDIA L40S 4K (~3 min/min), 8K HEVC, 200-clip queue | [upscale-video-to-4k](https://tohd.video/upscale-video-to-4k) |
 | **AI Video 4K (Veo, Wan, Kling, Seedance)** | Free local 4K preview & export | Standard 4K (`3 cr/s`) & FlashVSR+ Rebuild (`5 cr/s`) | [upscale-ai-video](https://tohd.video/upscale-ai-video) |
-| **Topaz Video AI browser alternative** | Zero install, zero subscription | One-time credit packs from $5.99 | [topaz-video-ai-alternative](https://tohd.video/topaz-video-ai-alternative) |
+| **Topaz Video AI browser alternative** | Zero install, zero subscription | One-time credit packs from $6.99 | [topaz-video-ai-alternative](https://tohd.video/topaz-video-ai-alternative) |
 | **HDR to SDR (iPhone Dolby Vision / HLG)** | Chrome GPU & Safari WebGL2 BT.1886 | 10-bit float FFmpeg `zscale + tonemap` | [hdr-to-sdr-video](https://tohd.video/hdr-to-sdr-video) |
 | **Lossless Video Frame Extractor** | Exact original pixels, +/-1f stepping | One-tap handoff to AI Image Upscaler | [video-to-png](https://tohd.video/video-to-png) |
 | **Target-Size Video Compression** | 1-pass WebCodecs + OPFS (8/10/25/50 MB) | Cloud 2-pass H.264 (+6 to +60 VMAF) | [compress-video](https://tohd.video/compress-video) |
